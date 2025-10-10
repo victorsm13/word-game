@@ -1,0 +1,47 @@
+.mainContent{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    width: 500px;
+    height: 350px;
+    padding: 1rem;
+    font-family: "Itim", cursive;
+}
+
+.inputBox{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+input{
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding-left: 5%;
+}
+
+button{
+    cursor: pointer;
+    height: 25px;
+    width: 90px;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(52, 158, 52);
+    font-weight: 900;
+    transition: 0.3s ease all;
+}
+
+button:hover{
+    transform: scale(1.1);
+}
+
+button:active{
+    transform: scale(90%);
+}

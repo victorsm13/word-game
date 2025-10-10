@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Protest+Strike&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Protest+Strike&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+
+@font-face{
+    font-family: 'Atop';
+    src: url('../fonts/Atop.ttf') format('truetype')
+}
+
+@font-face{
+    font-family: 'LittleBubble';
+    src: url('../fonts/LittleBubble-Regular.otf') format('truetype');
+}
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+body{
+    background-color: rgb(233, 233, 233);
+}
+
+#header{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 2%;
+    background-color: rgb(255, 81, 0);
+}
+
+h1{
+    font-weight: 100;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-family: 'Atop';
+}
+
+.header-links{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.header-links a{
+    position: relative;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #fff;
+    font-family: 'LittleBubble';
+}
+
+.header-links a::before{
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 10%;
+    top: 100%;
+    background-color: #fff;
+    border-radius: 5px;
+    transition: 0.3s ease all;
+}
+
+.header-links a:hover::before{
+    width: 50%;
+}
+
+.wrapper{
+    margin-top: 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
