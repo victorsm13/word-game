@@ -1,8 +1,9 @@
+import { palavras, salvarPalavras } from "./dados.js";
+
 const btnCadastrar = document.getElementById('btnCadastrar');
 
-const palavras = JSON.parse(localStorage.getItem('palavras')) || [];
-
-btnCadastrar.addEventListener('click', ()=>{
+if(btnCadastrar){
+    btnCadastrar.addEventListener('click', ()=>{
     const palavra = document.getElementById('palavra');
     const dica = document.getElementById('dica');
 
@@ -11,8 +12,10 @@ btnCadastrar.addEventListener('click', ()=>{
         dica: dica.value
     });
 
-    localStorage.setItem('palavras', JSON.stringify(palavras));
+    salvarPalavras();
 
     palavra.value = "";
     dica.value = "";
 });
+}
+
