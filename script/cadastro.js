@@ -1,6 +1,6 @@
 const btnCadastrar = document.getElementById('btnCadastrar');
 
-const palavras = [];
+const palavras = JSON.parse(localStorage.getItem('palavras')) || [];
 
 btnCadastrar.addEventListener('click', ()=>{
     const palavra = document.getElementById('palavra');
@@ -11,7 +11,7 @@ btnCadastrar.addEventListener('click', ()=>{
         dica: dica.value
     });
 
-    console.log(palavras);
+    localStorage.setItem('palavras', JSON.stringify(palavras));
 
     palavra.value = "";
     dica.value = "";
