@@ -45,3 +45,50 @@ button:hover{
 button:active{
     transform: scale(90%);
 }
+
+.overlay{
+  position: fixed;           /* stays fixed while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);  /* semi-transparent black */
+  display: flex;             /* centers the box */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;             /* make sure it’s on top */
+}
+
+.errorBox{
+  position: relative;
+  background: #db622a;
+  color: #ffffff;
+  padding: 4rem;
+  border-radius: 5px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  width: 600px;
+}
+
+.close-icon{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    top: -6%;
+    right: -2%;
+    background-color: rgb(255, 60, 0);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.5rem;
+    padding: 0.1rem;
+    border-radius: 5px;
+}
+
+.errorBox p{
+    font-family: "Roboto", sans-serif;
+}
+
+.hide{
+    display: none;
+}
