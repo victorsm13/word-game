@@ -24,8 +24,10 @@ function verificarLetra(){
     }
     
     if(letra.value.length > 1){
-        errorMessage();
+        errorMessage('caractere');
         return;
     }
+
+    letra.value = '';
 
 }

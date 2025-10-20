@@ -39,8 +39,16 @@ function removeErrorMessage(){
     errorBox.classList.add('hide');
 }
 
-export function errorMessage(){
+export function errorMessage(message){
     const errorBox = document.getElementById('errorBox');
+    const errorMessage = document.getElementById('errorMessage');
 
-    errorBox.classList.remove('hide');
+    if(message == 'caractere'){
+        errorBox.classList.remove('hide');
+        errorMessage.innerText = 'Digite apenas uma letra';
+    } else{
+        errorBox.classList.remove('hide');
+        errorMessage.innerText = 'Todos os campos preciasm ser preenchidos!';
+    }
+
 }
