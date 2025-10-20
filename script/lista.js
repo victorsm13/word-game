@@ -4,7 +4,6 @@ const table = document.getElementById('table').querySelector('tBody');
 
 table.innerHTML = '';
 
-
 for(let i = 0; i < palavras.length; i++){
     const linha = table.insertRow();
     const col1 = linha.insertCell()

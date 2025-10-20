@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo de Palavras</title>
     <link rel="stylesheet" href="./styles/index.css">
+    <link rel="stylesheet" href="./styles/cadastro.css">
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
+
+     <div id="errorBox" class="overlay hide">
+            <div class="errorBox">
+            <i id="close-icon" class='bxr  bx-x close-icon'></i> 
+            <p id="errorMessage">Todos os campos preciasm ser preenchidos!</p>
+        </div>
+        </div>
 
       <header id="header">
             <h1>Jogo de palavras</h1>
@@ -18,8 +27,39 @@
             </div>
         </header>
 
-    <div class="wrapper">
-
+    <div class="wrapperIndex">
+        <div class="mainContentIndex">
+            <div class="inputBoxOne">
+                <label>Informe uma letra: </label>
+                <input type="text" id="letra">
+                <button id="btnJogar">jogar</button>
+            </div>
+            <div class="resultSection">
+                <div class="resulText">
+                    <div class="showResult">
+                        <label>Palavra: </label>
+                        <span id="palavra">_ _ _ _ _ _ _ _</span>
+                    </div>
+                    <div class="showResult">
+                        <label>Nº Chances</label>
+                        <span id="chances">10</span>
+                    </div>
+                    <div class="showResult">
+                        <label>Erros: </label>
+                        <span id="erros">10</span>
+                    </div>
+                </div>
+                <div class="resultImg">
+                    <label>Situação do jogador</label>
+                    <img src="./assets/happyface.jpg" alt="" id="rImgage">
+                </div>
+            </div>
+            <div class="dicaSection">
+                <button id="btnDica">ver dica</button>
+                <span class="hiden" id="dica">Fruta</span>
+                <span>*Custo: 1 chance</span>
+            </div>
+        </div>
     </div>
     
     <script type="module" src="./script/index.js"></script>

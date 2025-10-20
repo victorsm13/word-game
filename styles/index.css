@@ -24,6 +24,10 @@ body{
     background-color: rgb(233, 233, 233);
 }
 
+img{
+    width: 150px;
+}
+
 #header{
     display: flex;
     align-items: center;
@@ -69,11 +73,148 @@ h1{
     width: 50%;
 }
 
-.wrapper{
-    margin-top: 10rem;
+.wrapperIndex{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 5rem;
+}
+
+.mainContentIndex{
+    margin-bottom: 5rem;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+}
+
+.inputBoxOne{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #fff;
+    background-color: black;
+    padding: 0.5rem;
+}
+
+.inputBoxOne{
+    font-family: "Itim", cursive;
+    text-transform: uppercase;
+}
+
+.inputBoxOne input{
+    width: 100px;
+    height: 25px;
+    padding-left: 1%;
+    border: none;                   
+    outline: none;                          
+}
+
+.inputBoxOne input:focus{
+    border: 1px solid rgb(255, 77, 0);
+}
+
+.inputBoxOne button{
+    cursor: pointer;
+    width: 70px;
+    font-weight: 600;
+    height: 25px;
+    border-radius: 5px;
+    border: none;
+    color: #fff;
+    text-transform: uppercase;
+    background-color: green;
+    transition: 0.3s ease all;
+}
+
+.inputBoxOne button:hover{
+    transform: scale(1.1);
+}
+
+.inputBoxOne button:active{
+    transform: scale(90%);
+}
+
+.resultSection{
+    margin-top: 1rem;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    height: 300px;
+    padding: 1rem 4rem 1rem 4rem;
+}
+
+.resulText{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.showResult{
+    font-family: "Itim", cursive;
+    font-size: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.showResult label{
+    font-weight: 600;
+}
+
+.resultImg{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-bottom: 10rem;
+    gap: 1rem;
+}
+
+.resultImg label{
+    font-weight: 600;
+    font-size: 1rem;
+    font-family: "Itim", cursive;
+    text-transform: uppercase;
+}
+
+.dicaSection{
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #fff;
+    background-color: black;
+    padding: 0.5rem;
+}
+
+.dicaSection button{
+    cursor: pointer;
+    width: 80px;
+    font-weight: 600;
+    height: 25px;
+    border-radius: 5px;
+    border: none;
+    color: #fff;
+    text-transform: uppercase;
+    background-color: green;
+    transition: 0.3s ease all;
+}
+
+.dicaSection button:hover{
+    transform: scale(1.1);
+}
+
+.dicaSection button:active{
+    transform: scale(90%);
+}
+
+.dicaSection span{
+    font-family: "Itim", cursive;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.hiden{
+    display: none;
 }

@@ -39,7 +39,7 @@ function removeErrorMessage(){
     errorBox.classList.add('hide');
 }
 
-function errorMessage(){
+export function errorMessage(){
     const errorBox = document.getElementById('errorBox');
 
     errorBox.classList.remove('hide');
