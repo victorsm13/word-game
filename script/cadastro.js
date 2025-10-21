@@ -46,6 +46,9 @@ export function errorMessage(message){
     if(message == 'caractere'){
         errorBox.classList.remove('hide');
         errorMessage.innerText = 'Digite apenas uma letra';
+    } else if(message == 'numero'){
+        errorBox.classList.remove('hide');
+        errorMessage.innerText = 'Números não são aceitos, digite uma letra!';
     } else{
         errorBox.classList.remove('hide');
         errorMessage.innerText = 'Todos os campos preciasm ser preenchidos!';

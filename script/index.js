@@ -16,7 +16,7 @@ let jsChanches = document.getElementById('chances');
 
 jsChanches.innerText = chances;
 
-const jsPalavra = document.getElementById('palavra');
+let jsPalavra = document.getElementById('palavra');
 
 let jsPalavraEle = '';
 
@@ -25,6 +25,10 @@ for(let i = 0; i < palavra.length; i++){
 }
 
 jsPalavra.innerText = jsPalavraEle;
+
+const numbers = [
+  "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"
+];
 
 
 btnJogar.addEventListener('click', ()=>{
@@ -36,6 +40,7 @@ btnDica.addEventListener('click', ()=>{
 });
 
 function verificarLetra(){
+    
     const letra = document.getElementById('letra');
 
     if(letra.value.trim() == ''){
@@ -48,6 +53,26 @@ function verificarLetra(){
         return;
     }
 
+    for(let i = 0; i < numbers.length; i ++){
+
+        if(letra.value == numbers[i]){
+            errorMessage('numero');
+            return;
+        }
+    }
+
+    for(let i = 0; i < palavra.length; i++){
+        if(!jsPalavraEle.includes('*')){
+            console.log('você ganhou');
+         } else if(letra.value.toUpperCase() == palavra.charAt(i).toUpperCase()){
+            jsPalavraEle = jsPalavraEle.slice(0, i) + letra.value + jsPalavraEle.slice(i + 1);
+         } else if(jsPalavraEle.charAt(i) == '*') {
+             jsPalavraEle = jsPalavraEle.slice(0, i) +  '*' + jsPalavraEle.slice(i + 1);
+         }
+    }
+
+
+    jsPalavra.innerText = jsPalavraEle;
 
     letra.value = '';
 
