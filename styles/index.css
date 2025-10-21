@@ -152,6 +152,7 @@ h1{
     gap: 1rem;
 }
 
+
 .showResult{
     font-family: "Itim", cursive;
     font-size: 1.5rem;
@@ -163,6 +164,9 @@ h1{
     font-weight: 600;
 }
 
+.showResult #palavra{
+    letter-spacing: 0.5rem;
+}
 .resultImg{
     display: flex;
     flex-direction: column;
