@@ -6,13 +6,14 @@ const btnDica = document.getElementById('btnDica')
 
 const indice = Math.floor(Math.random() * palavras.length);
 const palavra = palavras[indice].palavra;
+const dicaPalavra = palavras[indice].dica;
 
 btnJogar.addEventListener('click', ()=>{
     verificarLetra();
 });
 
 btnDica.addEventListener('click', ()=>{
-    
+    mostrarDica();
 });
 
 function verificarLetra(){
@@ -30,4 +31,13 @@ function verificarLetra(){
 
     letra.value = '';
 
+}
+
+function mostrarDica(){
+    let dicaEle = document.getElementById('dica');
+    let dicaCustoEle = document.getElementById('dicaCusto');
+
+    dicaEle.classList.remove('hiden');
+    dicaCustoEle.classList.add('hiden');
+    dicaEle.innerText = dicaPalavra;
 }
