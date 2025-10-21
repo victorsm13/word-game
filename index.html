@@ -35,12 +35,12 @@
                 <button id="btnJogar">jogar</button>
             </div>
              <div class="inputBoxTwo hiden">
-                <label>Adivinhe Palavra: </label>
-                <input type="text" id="letra">
-                <button id="btnJogar">ADVINHE</button>
+                <label>Adivinhe a palavra: </label>
+                <input type="text" id="inputPalavra">
+                <button id="adivinhe">ADVINHE</button>
             </div>
             <div class="resultSection">
-                <div class="resulText">
+                <div class="showResultBox">
                     <div class="showResult">
                         <label>Palavra: </label>
                         <span id="palavra"></span>
@@ -54,10 +54,19 @@
                         <span id="erros"></span>
                     </div>
                 </div>
-                <div class="resultImg">
-                    <label>Situação do jogador</label>
-                    <img src="./assets/happyface.jpg" alt="" id="rImgage">
-                </div>
+
+    <div class="boxPerdedor hiden">
+        <img src="./assets/sademoji.jpg" alt="">
+        <p>você infelizmente perdeu</p>
+        <span id="palavraCorreta">a palavra correta era: </span>
+        <button id="btnJogarNov">jogar novamente</button>
+    </div>
+     <div class="boxVencedor hiden">
+        <img src="./assets/happyface.jpg" alt="">
+        <p>você ganhou!! MEUS PARABÉNS</p>
+        <span id="palavraCorreta">a palavra correta era: </span>
+        <button id="btnJogarNov">jogar novamente</button>
+    </div>
             </div>
             <div class="dicaSection">
                 <button id="btnDica">ver dica</button>

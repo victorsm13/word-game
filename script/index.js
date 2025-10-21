@@ -5,7 +5,8 @@ const btnJogar = document.getElementById('btnJogar');
 const btnDica = document.getElementById('btnDica')
 
 const indice = Math.floor(Math.random() * palavras.length);
-const palavra = palavras[indice].palavra;
+const palavraComAcento = palavras[indice].palavra;
+const palavra = removerAcentos(palavraComAcento);
 const dicaPalavra = palavras[indice].dica;
 
 let chances = Math.floor(palavra.length / + 1);
@@ -87,6 +88,35 @@ function verificarLetra(){
 
     chances--;
 
+    if(chances == 0){
+        const jsInputBoxOne = document.querySelector('.inputBoxOne')
+        const jsInputBoxTwo = document.querySelector('.inputBoxTwo');
+
+        jsInputBoxOne.classList.add('hiden')
+        jsInputBoxTwo.classList.remove('hiden');
+
+        const btnAdivinhar = document.getElementById('adivinhe');
+
+        btnAdivinhar.addEventListener('click', ()=>{
+            const palavraAdivinhada = document.getElementById('inputPalavra');
+
+            if(palavraAdivinhada.value.trim() == ''){
+                errorMessage();
+                return;
+            }
+
+            const resultado = adivinharPalavra(palavraAdivinhada.value, palavra);
+
+            console.log(resultado);
+
+            if(resultado){
+                resultadoVenceu();
+            } else{
+                resultadoPerdeu();
+            }
+        });
+    }
+
     jsChanches.innerText = chances;
 
 }
@@ -103,3 +133,60 @@ function mostrarDica(){
     dicaEle.innerText = dicaPalavra;
 }
 
+function adivinharPalavra(adivinha, palavra){
+
+    let resultado = true;
+
+    console.log(adivinha)
+    console.log(palavra)
+
+        if(palavra.toUpperCase === adivinha.toUpperCase){
+            console.log(adivinha)
+        } else{
+            resultado = false;
+        }
+
+    return resultado;
+}
+
+function removerAcentos(texto) {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function resultadoPerdeu(){
+    const showResultBox = document.querySelector('.showResultBox');
+
+    showResultBox.classList.add('hiden');
+
+    const boxPerdedor = document.querySelector('.boxPerdedor');
+
+    boxPerdedor.classList.remove('hiden');
+
+    const btnJogarNov = document.getElementById('btnJogarNov');
+
+     btnJogarNov.addEventListener('click', ()=>{
+        location.reload();
+    });
+}
+
+
+function resultadoVenceu(){
+    const inputBoxTwo = document.querySelector('.inputBoxTwo')
+    const dicaSection = document.querySelector('.dicaSection');
+    const showResultBox = document.querySelector('.showResultBox');
+
+    showResultBox.classList.add('hiden');
+    inputBoxTwo.classList.add('hiden');
+    dicaSection.classList.add('hiden');
+
+    const boxVencedor = document.querySelector('.boxVencedor');
+
+    boxVencedor.classList.remove('hiden');
+
+    const btnJogarNov = document.getElementById('btnJogarNov');
+
+    btnJogarNov.addEventListener('click', ()=>{
+        console.log('olá')
+       location.reload();
+    })
+}
