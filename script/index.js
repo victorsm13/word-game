@@ -6,10 +6,10 @@ const btnDica = document.getElementById('btnDica')
 
 const indice = Math.floor(Math.random() * palavras.length);
 const palavraComAcento = palavras[indice].palavra;
-const palavra = removerAcentos(palavraComAcento);
 const dicaPalavra = palavras[indice].dica;
+const palavra = removerAcentos(palavraComAcento);
 
-let chances = Math.floor(palavra.length / + 1);
+let chances = Math.floor(palavra.length / 2);
 
 console.log(palavra);
 
@@ -98,14 +98,16 @@ function verificarLetra(){
         const btnAdivinhar = document.getElementById('adivinhe');
 
         btnAdivinhar.addEventListener('click', ()=>{
-            const palavraAdivinhada = document.getElementById('inputPalavra');
+            const palavraAdiv = document.getElementById('inputPalavra');
 
-            if(palavraAdivinhada.value.trim() == ''){
+            const palavraAdivinhada = removerAcentos(palavraAdiv.value);
+
+            if(palavraAdivinhada.trim() == ''){
                 errorMessage();
                 return;
             }
 
-            const resultado = adivinharPalavra(palavraAdivinhada.value, palavra);
+            const resultado = adivinharPalavra(palavraAdivinhada, palavra);
 
             console.log(resultado);
 
@@ -122,26 +124,19 @@ function verificarLetra(){
 }
 
 function mostrarDica(){
-    chances--;
-    jsChanches.innerText = chances;
 
     let dicaEle = document.getElementById('dica');
-    let dicaCustoEle = document.getElementById('dicaCusto');
 
     dicaEle.classList.remove('hiden');
-    dicaCustoEle.classList.add('hiden');
     dicaEle.innerText = dicaPalavra;
 }
 
 function adivinharPalavra(adivinha, palavra){
 
-    let resultado = true;
+    let resultado;
 
-    console.log(adivinha)
-    console.log(palavra)
-
-        if(palavra.toUpperCase === adivinha.toUpperCase){
-            console.log(adivinha)
+        if(palavra.toUpperCase() === adivinha.toUpperCase()){
+            resultado = true;
         } else{
             resultado = false;
         }
@@ -154,13 +149,19 @@ function removerAcentos(texto) {
 }
 
 function resultadoPerdeu(){
+    const inputBoxTwo = document.querySelector('.inputBoxTwo')
+    const dicaSection = document.querySelector('.dicaSection');
     const showResultBox = document.querySelector('.showResultBox');
-
+    let palavraCorreta = document.querySelector('.palavraCorreta');
     showResultBox.classList.add('hiden');
+    inputBoxTwo.classList.add('hiden');
+    dicaSection.classList.add('hiden');
 
     const boxPerdedor = document.querySelector('.boxPerdedor');
 
     boxPerdedor.classList.remove('hiden');
+
+    palavraCorreta.innerText = `A palavra correta é: ${palavra}`;
 
     const btnJogarNov = document.getElementById('btnJogarNov');
 
@@ -174,7 +175,6 @@ function resultadoVenceu(){
     const inputBoxTwo = document.querySelector('.inputBoxTwo')
     const dicaSection = document.querySelector('.dicaSection');
     const showResultBox = document.querySelector('.showResultBox');
-
     showResultBox.classList.add('hiden');
     inputBoxTwo.classList.add('hiden');
     dicaSection.classList.add('hiden');
@@ -183,10 +183,10 @@ function resultadoVenceu(){
 
     boxVencedor.classList.remove('hiden');
 
-    const btnJogarNov = document.getElementById('btnJogarNov');
 
-    btnJogarNov.addEventListener('click', ()=>{
-        console.log('olá')
-       location.reload();
-    })
+   const btnJogarNov = document.getElementById('btnJogarNov2');
+
+   btnJogarNov.addEventListener('click', ()=>{
+    location.reload();
+   });
 }
