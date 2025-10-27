@@ -44,3 +44,7 @@ i{
     cursor: pointer;
     color: red;
 }
+
+#menu-icon, #close-icon{
+    color: #fff;
+}
