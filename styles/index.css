@@ -29,6 +29,7 @@ img{
 }
 
 #header{
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -267,4 +268,101 @@ img{
 
 .hiden{
     display: none;
+}
+
+#check{
+    display: none;
+}
+
+.icons{
+    position: absolute;
+    right: 1%;
+    font-size: 3rem;
+    color: #fff;
+    display: none;
+    cursor: pointer;
+}
+
+@media (max-width: 1260px){
+    .mainContentIndex{
+        width: 35%;
+    }
+}
+
+@media (max-width: 1110px){
+    .mainContentIndex{
+        width: 40%;
+    }
+}
+
+@media (max-width: 950px){
+    .mainContentIndex{
+        width: 45%;
+    }
+}
+
+@media (max-width: 850px){
+    .mainContentIndex{
+        width: 50%;
+    }
+}
+
+@media (max-width: 750px){
+    .mainContentIndex{
+        width: 60%;
+    }
+
+    .icons{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icons #close-icon{
+        display: none;
+    }
+
+    #check:checked ~ .icons #menu-icon{
+        display: none;
+    }
+
+    #check:checked ~ .icons #close-icon{
+        display: flex;
+    }
+
+    .header-links{
+        position: absolute;
+        width: 100%;
+        top: 100%;
+        overflow: hidden;
+        height: 0;
+        transition: 0.3s ease all;
+    }
+
+    #check:checked ~ .header-links{
+        padding: 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        height: 30vh;
+        background-color: rgb(255, 81, 0);
+    }
+}
+
+@media (max-width: 650px){
+    .mainContentIndex{
+        width: 70%;
+    }
+}
+
+@media (max-width: 550px){
+    .mainContentIndex{
+        width: 80%;
+    }
+}
+
+@media (max-width: 450px){
+    .mainContentIndex{
+        width: 90%;
+    }
 }
