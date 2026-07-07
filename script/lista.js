@@ -28,7 +28,7 @@ acaoX.forEach((ele)=>{
 function removeItem(id){
     let index1;
         
-        for(let i = 0; palavras.length; i++){
+        for(let i = 0; i < palavras.length; i++){
             if(palavras[i].id == id){
                 index1 = i;
                 break;

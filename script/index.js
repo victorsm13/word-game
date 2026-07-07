@@ -1,13 +1,17 @@
 import { palavras } from "./dados.js";
-import { errorMessage } from "./cadastro.js"
+import { errorMessage } from "./utils/errorMessage.js";
 
 const btnJogar = document.getElementById('btnJogar');
-const btnDica = document.getElementById('btnDica')
+const btnDica = document.getElementById('btnDica');
 
 const indice = Math.floor(Math.random() * palavras.length);
 const palavraComAcento = palavras[indice].palavra;
 const dicaPalavra = palavras[indice].dica;
 const palavra = removerAcentos(palavraComAcento);
+
+const jsWordInput = document.querySelector('.jsWordInput');
+
+const jsGuessWordInput = document.querySelector('.jsGuessWordInput');
 
 let chances = Math.floor(palavra.length / 2);
 
@@ -35,13 +39,6 @@ let erros = 0;
 
 let jsErros = document.getElementById('erros');
 
-btnJogar.addEventListener('click', ()=>{
-    verificarLetra();
-});
-
-btnDica.addEventListener('click', ()=>{
-    mostrarDica();
-});
 
 function verificarLetra(){
 
@@ -92,30 +89,21 @@ function verificarLetra(){
         const jsInputBoxOne = document.querySelector('.inputBoxOne')
         const jsInputBoxTwo = document.querySelector('.inputBoxTwo');
 
-        jsInputBoxOne.classList.add('hiden')
-        jsInputBoxTwo.classList.remove('hiden');
+        jsInputBoxOne.classList.add('hidden')
+        jsInputBoxTwo.classList.remove('hidden');
 
         const btnAdivinhar = document.getElementById('adivinhe');
 
+        jsGuessWordInput.addEventListener('keypress', (event) => {
+
+        if (event.key === 'Enter') {
+             advinharPalavra();
+            };
+
+        });
+
         btnAdivinhar.addEventListener('click', ()=>{
-            const palavraAdiv = document.getElementById('inputPalavra');
-
-            const palavraAdivinhada = removerAcentos(palavraAdiv.value);
-
-            if(palavraAdivinhada.trim() == ''){
-                errorMessage();
-                return;
-            }
-
-            const resultado = adivinharPalavra(palavraAdivinhada, palavra);
-
-            console.log(resultado);
-
-            if(resultado){
-                resultadoVenceu();
-            } else{
-                resultadoPerdeu();
-            }
+            advinharPalavra();
         });
     }
 
@@ -127,11 +115,11 @@ function mostrarDica(){
 
     let dicaEle = document.getElementById('dica');
 
-    dicaEle.classList.remove('hiden');
+    dicaEle.classList.remove('hidden');
     dicaEle.innerText = dicaPalavra;
 }
 
-function adivinharPalavra(adivinha, palavra){
+function conferirResultado(adivinha, palavra){
 
     let resultado;
 
@@ -144,6 +132,27 @@ function adivinharPalavra(adivinha, palavra){
     return resultado;
 }
 
+function advinharPalavra(){
+    const palavraAdiv = document.getElementById('inputPalavra');
+
+            const palavraAdivinhada = removerAcentos(palavraAdiv.value);
+
+            if(palavraAdivinhada.trim() == ''){
+                errorMessage();
+                return;
+            }
+
+            const resultado = conferirResultado(palavraAdivinhada, palavra);
+
+            console.log(resultado);
+
+            if(resultado){
+                resultadoVenceu();
+            } else{
+                resultadoPerdeu();
+            }
+}
+
 function removerAcentos(texto) {
   return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
@@ -153,13 +162,13 @@ function resultadoPerdeu(){
     const dicaSection = document.querySelector('.dicaSection');
     const showResultBox = document.querySelector('.showResultBox');
     let palavraCorreta = document.querySelector('.palavraCorreta');
-    showResultBox.classList.add('hiden');
-    inputBoxTwo.classList.add('hiden');
-    dicaSection.classList.add('hiden');
+    showResultBox.classList.add('hidden');
+    inputBoxTwo.classList.add('hidden');
+    dicaSection.classList.add('hidden');
 
     const boxPerdedor = document.querySelector('.boxPerdedor');
 
-    boxPerdedor.classList.remove('hiden');
+    boxPerdedor.classList.remove('hidden');
 
     palavraCorreta.innerText = `A palavra correta é: ${palavra}`;
 
@@ -175,13 +184,13 @@ function resultadoVenceu(){
     const inputBoxTwo = document.querySelector('.inputBoxTwo')
     const dicaSection = document.querySelector('.dicaSection');
     const showResultBox = document.querySelector('.showResultBox');
-    showResultBox.classList.add('hiden');
-    inputBoxTwo.classList.add('hiden');
-    dicaSection.classList.add('hiden');
+    showResultBox.classList.add('hidden');
+    inputBoxTwo.classList.add('hidden');
+    dicaSection.classList.add('hidden');
 
     const boxVencedor = document.querySelector('.boxVencedor');
 
-    boxVencedor.classList.remove('hiden');
+    boxVencedor.classList.remove('hidden');
 
 
    const btnJogarNov = document.getElementById('btnJogarNov2');
@@ -190,3 +199,22 @@ function resultadoVenceu(){
     location.reload();
    });
 }
+
+btnJogar.addEventListener('click', ()=>{
+    verificarLetra();
+});
+
+btnDica.addEventListener('click', ()=>{
+    mostrarDica();
+});
+
+
+jsWordInput.addEventListener('keypress', (event) => {
+
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        verificarLetra();
+    };
+
+});
+

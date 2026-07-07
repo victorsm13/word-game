@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo de Palavras</title>
+    <title>Word Game</title>
     <link rel="stylesheet" href="./styles/index.css">
     <link rel="stylesheet" href="./styles/cadastro.css">
     <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
@@ -13,7 +13,7 @@
      <div id="errorBox" class="overlay hide">
             <div class="errorBox">
             <i id="close-icon" class='bxr  bx-x close-icon'></i> 
-            <p id="errorMessage">Todos os campos preciasm ser preenchidos!</p>
+            <p id="errorMessage">All fields must be filled in!</p>
         </div>
         </div>
 
@@ -24,57 +24,57 @@
             <i class='bx bx-menu' id="menu-icon"></i>
             <i class='bx bx-x' id="close-icon"></i>
         </label>
-            <h1>Jogo de palavras</h1>
+            <h1>Word Game</h1>
 
             <div class="header-links">
                 <a href="./index.html">home</a>
-                <a href="./cadastro.html">cadastro de palavaras</a>
-                <a href="./lista.html">Listas palavras</a>
+                <a href="./cadastro.html">word registration</a>
+                <a href="./lista.html">list of words</a>
             </div>
         </header>
 
     <div class="wrapperIndex">
         <div class="mainContentIndex">
             <div class="inputBoxOne">
-                <label>Informe uma letra: </label>
-                <input type="text" id="letra">
-                <button id="btnJogar">jogar</button>
+                <label>Enter a letter: </label>
+                <input class="jsWordInput" type="text" id="letra">
+                <button id="btnJogar">play</button>
             </div>
-             <div class="inputBoxTwo hiden">
-                <label>Adivinhe a palavra: </label>
-                <input type="text" id="inputPalavra">
-                <button id="adivinhe">ADVINHE</button>
+             <div class="inputBoxTwo hidden">
+                <label>Guess the word: </label>
+                <input class="jsGuessWordInput" type="text" id="inputPalavra">
+                <button id="adivinhe">Guess</button>
             </div>
             <div class="resultSection">
                 <div class="showResultBox">
                     <div class="showResult">
-                        <label>Palavra: </label>
+                        <label>Word: </label>
                         <span id="palavra"></span>
                     </div>
                     <div class="showResult">
-                        <label>Nº Chances</label>
+                        <label>Chances</label>
                         <span id="chances">10</span>
                     </div>
                     <div class="showResult">
-                        <label>Erros: </label>
+                        <label>Errors: </label>
                         <span id="erros"></span>
                     </div>
                 </div>
 
-    <div class="boxPerdedor hiden">
+    <div class="boxPerdedor hidden">
         <img src="./assets/sademoji.jpg" alt="">
-        <p>você infelizmente perdeu</p>
-        <span class="palavraCorreta">A palavra correta é: </span>
-        <button id="btnJogarNov">jogar novamente</button>
+        <p>You lost unfortunately</p>
+        <span class="palavraCorreta">The correct word is: </span>
+        <button id="btnJogarNov">Play Again</button>
     </div>
-     <div class="boxVencedor hiden">
+     <div class="boxVencedor hidden">
         <img src="./assets/happyface.jpg" alt="">
-        <p>você ganhou!! MEUS PARABÉNS</p>
-        <button id="btnJogarNov2">jogar novamente</button>
+        <p>You won!! Congratulations</p>
+        <button id="btnJogarNov2">Play Again</button>
     </div>
             </div>
             <div class="dicaSection">
-                <button id="btnDica">ver dica</button>
+                <button id="btnDica">hint</button>
                 <span class="hiden" id="dica"></span>
             </div>
         </div>

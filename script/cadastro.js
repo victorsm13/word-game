@@ -3,11 +3,12 @@ import { palavras, salvarPalavras } from "./dados.js";
 const btnCadastrar = document.getElementById('btnCadastrar');
 const closeIcon = document.getElementById('close-icon');
 
+const jsWordInput = document.querySelector('.jsWordInput');
+const jsHintInput = document.querySelector('.jsHintInput');
+
 let id = 0;
 
-if(btnCadastrar){
-    btnCadastrar.addEventListener('click', ()=>{
-    
+function cadastrarPalavra(){
     id++;
 
     const palavra = document.getElementById('palavra');
@@ -28,30 +29,27 @@ if(btnCadastrar){
 
     palavra.value = "";
     dica.value = "";
-});
 }
-
-closeIcon.addEventListener('click', removeErrorMessage)
 
 function removeErrorMessage(){
     const errorBox = document.getElementById('errorBox');
 
-    errorBox.classList.add('hide');
+    errorBox.classList.add('hidden');
 }
 
-export function errorMessage(message){
-    const errorBox = document.getElementById('errorBox');
-    const errorMessage = document.getElementById('errorMessage');
 
-    if(message == 'caractere'){
-        errorBox.classList.remove('hide');
-        errorMessage.innerText = 'Digite apenas uma letra';
-    } else if(message == 'numero'){
-        errorBox.classList.remove('hide');
-        errorMessage.innerText = 'Números não são aceitos, digite uma letra!';
-    } else{
-        errorBox.classList.remove('hide');
-        errorMessage.innerText = 'Todos os campos preciasm ser preenchidos!';
+closeIcon.addEventListener('click', removeErrorMessage);
+
+btnCadastrar.addEventListener('click', cadastrarPalavra);
+
+jsWordInput.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+        cadastrarPalavra();
     }
+});
 
-}
+jsHintInput.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+        cadastrarPalavra();
+    }
+}); 

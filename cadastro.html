@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo de Palavras</title>
+    <title>Word Game</title>
     <link rel="stylesheet" href="./styles/index.css">
     <link rel="stylesheet" href="./styles/cadastro.css">
     <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
@@ -13,7 +13,7 @@
       <div id="errorBox" class="overlay hide">
             <div class="errorBox">
             <i id="close-icon" class='bxr  bx-x close-icon'></i> 
-            <p id="errorMessage">Todos os campos preciasm ser preenchidos!</p>
+            <p id="errorMessage">All fields must be filled in!</p>
         </div>
         </div>
 
@@ -25,29 +25,29 @@
             <i class='bx bx-x' id="close-icon"></i>
         </label>
 
-            <h1>Jogo de palavras</h1>
+            <h1>Word Game</h1>
 
             <div class="header-links">
                 <a href="./index.html">home</a>
-                <a href="./cadastro.html">cadastro de palavaras</a>
-                <a href="./lista.html">Listas palavras</a>
+                <a href="./cadastro.html">word registration</a>
+                <a href="./lista.html">list of words</a>
             </div>
         </header>
 
         <div class="wrapper">
              <div class="mainContent">
-            <h2>Cadastrar Palavra</h2>
+            <h2>Register Word</h2>
 
             <div class="inputBox">
-                <label>Palavra</label>
-                <input type="text" id="palavra">
+                <label>Word</label>
+                <input class="jsWordInput" type="text" id="palavra">
             </div>
             <div class="inputBox">
-                <label>Fica da palavra</label>
-                <input type="text" id="dica">
+                <label>Hint</label>
+                <input class="jsHintInput" type="text" id="dica">
             </div>
 
-            <button id="btnCadastrar">Cadastrar</button>
+            <button id="btnCadastrar">Register</button>
         </div>
         </div>
 
